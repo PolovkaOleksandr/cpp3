@@ -1,14 +1,11 @@
 #include <iostream>
-#include <random> // Нова бібліотека
+#include <cstdlib>
+#include <ctime> 
 
 int main() {
-    // 1. Створюємо "пристрій" для отримання зерна
-    std::random_device rd; 
-    // 2. Обираємо алгоритм генерації (Mersenne Twister)
-    std::mt19937 gen(rd()); 
-    // 3. Задаємо діапазон (наприклад, від 1 до 100)
-    std::uniform_int_distribution<> distr(1, 100);
-    unsigned short guess = distr(gen);// Генеруємо випадкове число
+    srand(time(NULL));
+
+    unsigned short guess = 1 + rand() % 100;
     unsigned short n=0;
     unsigned short num;
     while (num != guess) {
